@@ -173,7 +173,7 @@ class IntersectRegionsOp:
         intersection = np.where(
             (region_labels_1_array != self.background_value) &
             (region_labels_2_array != self.background_value),
-            np.int32(region_labels_2_array) << 16 | region_labels_1_array,
+            region_labels_2_array.astype(np.int32) << 16 | region_labels_1_array.astype(np.int32),
             self.background_value
         ).astype(np.int32)
 
